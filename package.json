@@ -2,19 +2,19 @@
   "name": "playwright-tech-test",
   "version": "1.0.0",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "report": "playwright show-report"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/davelyo/playwright-tech-test.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/davelyo/playwright-tech-test/issues"
-  },
-  "homepage": "https://github.com/davelyo/playwright-tech-test#readme",
-  "description": "",
+  "author": "Dave (Yat On) Lee <dev@davelyo.com>",
+  "description": "API and UI test automation using Playwright and TypeScript, covering Swagger Petstore API and the OrangeHRM demo.",
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11"
