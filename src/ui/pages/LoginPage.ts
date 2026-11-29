@@ -4,11 +4,15 @@ export class LoginPage {
   readonly username: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
+  readonly errorAlert: Locator;
+  readonly requiredMessages: Locator;
 
   constructor(private readonly page: Page) {
     this.username = page.getByPlaceholder("Username");
     this.password = page.getByPlaceholder("Password");
     this.loginButton = page.getByRole("button", { name: "Login" });
+    this.errorAlert = page.getByRole("alert");
+    this.requiredMessages = page.getByText("Required", { exact: true });
   }
 
   async goto(): Promise<void> {
