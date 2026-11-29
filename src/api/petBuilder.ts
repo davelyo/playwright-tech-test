@@ -1,6 +1,6 @@
 import type { Pet } from "./types";
 
-function uniquePetId(): number {
+export function uniquePetId(): number {
   return Date.now() * 1000 + Math.floor(Math.random() * 1000);
 }
 
