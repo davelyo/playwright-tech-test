@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// OrangeHRM is a shared public demo and sometimes takes over 5s to respond
+const UI_TIMEOUTS = {
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+};
+
 export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
@@ -35,6 +41,7 @@ export default defineConfig({
       name: "setup",
       testDir: "./tests/ui",
       testMatch: "**/*.setup.ts",
+      ...UI_TIMEOUTS,
       use: {
         ...devices["Desktop Chrome"],
         baseURL: "https://opensource-demo.orangehrmlive.com/web/index.php/",
@@ -44,6 +51,7 @@ export default defineConfig({
       name: "ui",
       testDir: "./tests/ui",
       dependencies: ["setup"],
+      ...UI_TIMEOUTS,
       use: {
         ...devices["Desktop Chrome"],
         baseURL: "https://opensource-demo.orangehrmlive.com/web/index.php/",
