@@ -12,7 +12,10 @@ export class EmployeeListPage {
       .filter({ hasText: "Employee Id" })
       .getByRole("textbox");
     this.searchButton = page.getByRole("button", { name: "Search" });
-    this.recordsFound = page.getByText(/Records? Found/);
+    // "No Records Found" also appears in an info toast
+    this.recordsFound = page
+      .locator(".orangehrm-paper-container")
+      .getByText(/Records? Found/);
   }
 
   async goto(): Promise<void> {
