@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import type { Employee } from "../employeeBuilder";
+import type { CreateEmployeeResponse } from "../types";
 
 export class AddEmployeePage {
   readonly firstName: Locator;
@@ -36,7 +37,8 @@ export class AddEmployeePage {
     );
     await this.saveButton.click();
 
-    const { data } = await (await createResponse).json();
+    const response = await createResponse;
+    const { data } = (await response.json()) as CreateEmployeeResponse;
     return data.empNumber;
   }
 }

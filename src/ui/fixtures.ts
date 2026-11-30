@@ -29,7 +29,10 @@ export const test = base.extend<Fixtures>({
 
     if (ids.length > 0) {
       const response = await employeeApi.deleteEmployees(ids);
-      expect(response, `Tear-down: DELETE employee ${ids.join(", ")}`).toBeOK();
+      await expect(
+        response,
+        `Tear-down: DELETE employee ${ids.join(", ")}`,
+      ).toBeOK();
     }
   },
 });

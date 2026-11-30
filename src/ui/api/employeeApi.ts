@@ -1,5 +1,6 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 import type { Employee } from "../employeeBuilder";
+import type { CreateEmployeeResponse } from "../types";
 
 // Thin client for OrangeHRM API, used for set-up and clean-up.
 // Built on page.request, so it uses browser context cookies.
@@ -15,7 +16,7 @@ export class EmployeeApi {
         `Failed to create employee: ${response.status()} ${await response.text()}`,
       );
     }
-    const { data } = await response.json();
+    const { data } = (await response.json()) as CreateEmployeeResponse;
     return data.empNumber;
   }
 

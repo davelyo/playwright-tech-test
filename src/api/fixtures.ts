@@ -15,7 +15,7 @@ export const test = base.extend<Fixtures>({
 
   pet: async ({ petApi }, use) => {
     const pet = newPet();
-    expect(
+    await expect(
       await petApi.addPet(pet),
       "Set-up: POST /pet should succeed",
     ).toBeOK();

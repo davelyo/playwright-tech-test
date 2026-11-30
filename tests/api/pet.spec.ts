@@ -22,7 +22,7 @@ test.describe("GET /pet/{petId}", () => {
     petApi,
     pet,
   }) => {
-    expect(await petApi.deletePet(pet.id)).toBeOK();
+    await expect(await petApi.deletePet(pet.id)).toBeOK();
 
     const response = await petApi.getPetById(pet.id);
     expect(response.status()).toBe(404);
