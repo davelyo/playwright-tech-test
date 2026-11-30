@@ -119,7 +119,7 @@ playwright-tech-test/
 | UI: Login     | [Requires username and password](tests/ui/login.spec.ts#L15-L20)                               | Negative                |
 | UI: Login     | [Shows an error for invalid credentials](tests/ui/login.spec.ts#L22-L29)                       | Negative                |
 | UI: Dashboard | [Shows the dashboard after login](tests/ui/dashboard.spec.ts#L3-L8)                            | Smoke                   |
-| UI: PIM       | [Adds a new employee and finds them in the list](tests/ui/employee.spec.ts#L5-L39)             | Positive (end to end)   |
+| UI: PIM       | [Adds a new employee and finds them in the list](tests/ui/employee.spec.ts#L5-L39)             | Positive (E2E)          |
 | UI: PIM       | [Finds an employee in the list, created through the API](tests/ui/employeeList.spec.ts#L6-L22) | Positive                |
 | UI: PIM       | [Shows no records for an employee that doesn't exist](tests/ui/employeeList.spec.ts#L24-L32)   | Negative                |
 
