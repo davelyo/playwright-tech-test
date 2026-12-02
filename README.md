@@ -76,6 +76,19 @@ npx playwright test --repeat-each=10    # check stability and spot flaky tests
 
 When a test fails, its trace, screenshot and video are kept in `test-results/` and linked from the HTML report.
 
+### Running against another environment
+
+The tests target the public demos by default. To point the same tests at another environment, set any of these variables:
+
+| Variable             | Default                                                    |
+| -------------------- | ---------------------------------------------------------- |
+| `PETSTORE_BASE_URL`  | `https://petstore.swagger.io/v2/`                          |
+| `ORANGEHRM_BASE_URL` | `https://opensource-demo.orangehrmlive.com/web/index.php/` |
+| `ORANGEHRM_USERNAME` | `Admin`                                                    |
+| `ORANGEHRM_PASSWORD` | `admin123`                                                 |
+
+Base URLs must end with `/`. The defaults are in [src/config.ts](src/config.ts).
+
 ## Project structure
 
 ```text
@@ -83,6 +96,7 @@ playwright-tech-test/
 ├── .github/workflows/tests.yml     GitHub Actions workflow
 ├── docs/TEST_DESIGN.md             Test Design Explanation
 ├── src/
+│   ├── config.ts                   Base URLs and login, from environment variables
 │   ├── api/                        Petstore API
 │   │   ├── petApi.ts               Client: one method per endpoint, returns the raw response
 │   │   ├── petBuilder.ts           Test data: newPet(), uniquePetId()
@@ -118,8 +132,8 @@ playwright-tech-test/
 | API           | [Returns 404 for an id that doesn't exist](tests/api/pet.spec.ts#L18-L27)                      | Negative                | `@negative`                 |
 | API           | [Returns 404 after the pet is deleted](tests/api/pet.spec.ts#L29-L39)                          | Negative                | `@negative`                 |
 | API           | [Rejects a non-numeric id with 400](tests/api/pet.spec.ts#L41-L56)                             | Negative (known defect) | `@negative` `@known-defect` |
-| UI: Login     | [Requires username and password](tests/ui/login.spec.ts#L15-L24)                               | Negative                | `@negative`                 |
-| UI: Login     | [Shows an error for invalid credentials](tests/ui/login.spec.ts#L26-L35)                       | Negative                | `@negative`                 |
+| UI: Login     | [Requires username and password](tests/ui/login.spec.ts#L16-L25)                               | Negative                | `@negative`                 |
+| UI: Login     | [Shows an error for invalid credentials](tests/ui/login.spec.ts#L27-L36)                       | Negative                | `@negative`                 |
 | UI: Dashboard | [Shows the dashboard after login](tests/ui/dashboard.spec.ts#L3-L8)                            | Smoke                   | `@smoke`                    |
 | UI: PIM       | [Adds a new employee and finds them in the list](tests/ui/employee.spec.ts#L5-L38)             | Positive (E2E)          | `@e2e`                      |
 | UI: PIM       | [Finds an employee in the list, created through the API](tests/ui/employeeList.spec.ts#L6-L22) | Positive                |                             |

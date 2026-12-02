@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { config } from "./src/config";
 
 // OrangeHRM is a shared public demo and sometimes takes over 5s to respond
 const UI_TIMEOUTS = {
@@ -34,7 +35,7 @@ export default defineConfig({
       name: "api",
       testDir: "./tests/api",
       use: {
-        baseURL: "https://petstore.swagger.io/v2/",
+        baseURL: config.petstore.baseUrl,
       },
     },
     {
@@ -44,7 +45,7 @@ export default defineConfig({
       ...UI_TIMEOUTS,
       use: {
         ...devices["Desktop Chrome"],
-        baseURL: "https://opensource-demo.orangehrmlive.com/web/index.php/",
+        baseURL: config.orangeHrm.baseUrl,
       },
     },
     {
@@ -54,7 +55,7 @@ export default defineConfig({
       ...UI_TIMEOUTS,
       use: {
         ...devices["Desktop Chrome"],
-        baseURL: "https://opensource-demo.orangehrmlive.com/web/index.php/",
+        baseURL: config.orangeHrm.baseUrl,
         storageState: "playwright/.auth/storageState.json",
       },
     },

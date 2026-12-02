@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { config } from "../../src/config";
 import { LoginPage } from "../../src/ui/pages/LoginPage";
 
 // Start logged out to test the authentication flow
@@ -27,7 +28,7 @@ test.describe("Login Page", () => {
     "should display error alert for invalid credentials",
     { tag: "@negative" },
     async ({ page }) => {
-      await loginPage.login("Admin", "invalidPassword");
+      await loginPage.login(config.orangeHrm.username, "invalidPassword");
 
       await expect(loginPage.errorAlert).toHaveText("Invalid credentials");
       await expect(page).toHaveURL(/auth\/login/);
