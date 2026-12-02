@@ -146,4 +146,4 @@ Tags let you run a subset across both projects, for example `npx playwright test
 
 ## Continuous integration
 
-[.github/workflows/tests.yml](.github/workflows/tests.yml) runs on every push and pull request to `main`, typecheck, lint and format check, then the tests in Chromium, on one worker with one retry. The HTML report, with traces for any failures, is uploaded as the `playwright-report` artifact.
+[.github/workflows/tests.yml](.github/workflows/tests.yml) runs on every push, on pull requests to `main`, nightly, and on demand from the Actions tab, where you can choose a tag to run a subset. Each run does a typecheck, lint and format check, then runs the tests in Chromium, on one worker with one retry. The HTML report, with traces for any failures, is uploaded as the `playwright-report` artifact.

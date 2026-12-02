@@ -1,9 +1,17 @@
 name: Playwright Tests
 on:
   push:
-    branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Run tests with this tag"
+        type: choice
+        options: [all, "@smoke", "@negative", "@e2e", "@known-defect"]
+        default: all
+  schedule:
+    - cron: "20 6 * * *"
 jobs:
   test:
     timeout-minutes: 20
@@ -25,7 +33,9 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run Playwright tests
-        run: npm test
+        run: npm test -- ${TAG:+--grep "$TAG"}
+        env:
+          TAG: ${{ inputs.tag != 'all' && inputs.tag || '' }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
