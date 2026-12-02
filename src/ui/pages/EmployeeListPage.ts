@@ -19,7 +19,17 @@ export class EmployeeListPage {
   }
 
   async goto(): Promise<void> {
+    // Wait for the page's own unfiltered list to load. Otherwise it can
+    // arrive after a search and replace the filtered results.
+    const initialList = this.page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname.endsWith("/api/v2/pim/employees") &&
+        url.searchParams.get("model") === "detailed"
+      );
+    });
     await this.page.goto("pim/viewEmployeeList");
+    await initialList;
   }
 
   async searchByEmployeeId(employeeId: string): Promise<void> {
