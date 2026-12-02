@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("should display the dashboard", async ({ page }) => {
+test("should display the dashboard", { tag: "@smoke" }, async ({ page }) => {
   await page.goto("dashboard/index");
 
   await expect(page).toHaveURL(/dashboard/);

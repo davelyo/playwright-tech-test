@@ -21,13 +21,17 @@ test.describe("PIM Employee List", () => {
     await expect(row).toContainText(employee.lastName);
   });
 
-  test("should show no records for a non-existent employee", async ({
-    employeeListPage,
-  }) => {
-    // A fresh unique id that doesn't exist
-    await employeeListPage.goto();
-    await employeeListPage.searchByEmployeeId(uniqueEmployeeId());
+  test(
+    "should show no records for a non-existent employee",
+    { tag: "@negative" },
+    async ({ employeeListPage }) => {
+      // A fresh unique id that doesn't exist
+      await employeeListPage.goto();
+      await employeeListPage.searchByEmployeeId(uniqueEmployeeId());
 
-    await expect(employeeListPage.recordsFound).toHaveText("No Records Found");
-  });
+      await expect(employeeListPage.recordsFound).toHaveText(
+        "No Records Found",
+      );
+    },
+  );
 });

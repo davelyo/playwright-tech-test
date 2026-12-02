@@ -55,15 +55,17 @@ npx playwright install chromium
 
 ### Commands
 
-| Command                | What it does                              |
-| ---------------------- | ----------------------------------------- |
-| `npm test`             | Run all tests                             |
-| `npm run test:api`     | Run the API tests only                    |
-| `npm run test:ui`      | Run the UI tests only                     |
-| `npm run report`       | Open the HTML report from the last run    |
-| `npm run typecheck`    | Check types                               |
-| `npm run lint`         | Lint, including Playwright-specific rules |
-| `npm run format:check` | Check formatting                          |
+| Command                 | What it does                              |
+| ----------------------- | ----------------------------------------- |
+| `npm test`              | Run all tests                             |
+| `npm run test:api`      | Run the API tests only                    |
+| `npm run test:ui`       | Run the UI tests only                     |
+| `npm run test:smoke`    | Run the smoke tests: one API, one UI      |
+| `npm run test:negative` | Run the negative tests only               |
+| `npm run report`        | Open the HTML report from the last run    |
+| `npm run typecheck`     | Check types                               |
+| `npm run lint`          | Lint, including Playwright-specific rules |
+| `npm run format:check`  | Check formatting                          |
 
 ### Additional commands
 
@@ -110,18 +112,20 @@ playwright-tech-test/
 
 ## Scenarios
 
-| Area          | Scenario                                                                                       | Type                    |
-| ------------- | ---------------------------------------------------------------------------------------------- | ----------------------- |
-| API           | [Returns a pet that exists](tests/api/pet.spec.ts#L8-L12)                                      | Positive                |
-| API           | [Returns 404 for an id that doesn't exist](tests/api/pet.spec.ts#L14-L19)                      | Negative                |
-| API           | [Returns 404 after the pet is deleted](tests/api/pet.spec.ts#L21-L30)                          | Negative                |
-| API           | [Rejects a non-numeric id with 400](tests/api/pet.spec.ts#L32-L46)                             | Negative (known defect) |
-| UI: Login     | [Requires username and password](tests/ui/login.spec.ts#L15-L20)                               | Negative                |
-| UI: Login     | [Shows an error for invalid credentials](tests/ui/login.spec.ts#L22-L29)                       | Negative                |
-| UI: Dashboard | [Shows the dashboard after login](tests/ui/dashboard.spec.ts#L3-L8)                            | Smoke                   |
-| UI: PIM       | [Adds a new employee and finds them in the list](tests/ui/employee.spec.ts#L5-L39)             | Positive (E2E)          |
-| UI: PIM       | [Finds an employee in the list, created through the API](tests/ui/employeeList.spec.ts#L6-L22) | Positive                |
-| UI: PIM       | [Shows no records for an employee that doesn't exist](tests/ui/employeeList.spec.ts#L24-L32)   | Negative                |
+| Area          | Scenario                                                                                       | Type                    | Tags                        |
+| ------------- | ---------------------------------------------------------------------------------------------- | ----------------------- | --------------------------- |
+| API           | [Returns a pet that exists](tests/api/pet.spec.ts#L8-L16)                                      | Positive                | `@smoke`                    |
+| API           | [Returns 404 for an id that doesn't exist](tests/api/pet.spec.ts#L18-L27)                      | Negative                | `@negative`                 |
+| API           | [Returns 404 after the pet is deleted](tests/api/pet.spec.ts#L29-L39)                          | Negative                | `@negative`                 |
+| API           | [Rejects a non-numeric id with 400](tests/api/pet.spec.ts#L41-L56)                             | Negative (known defect) | `@negative` `@known-defect` |
+| UI: Login     | [Requires username and password](tests/ui/login.spec.ts#L15-L24)                               | Negative                | `@negative`                 |
+| UI: Login     | [Shows an error for invalid credentials](tests/ui/login.spec.ts#L26-L35)                       | Negative                | `@negative`                 |
+| UI: Dashboard | [Shows the dashboard after login](tests/ui/dashboard.spec.ts#L3-L8)                            | Smoke                   | `@smoke`                    |
+| UI: PIM       | [Adds a new employee and finds them in the list](tests/ui/employee.spec.ts#L5-L38)             | Positive (E2E)          | `@e2e`                      |
+| UI: PIM       | [Finds an employee in the list, created through the API](tests/ui/employeeList.spec.ts#L6-L22) | Positive                |                             |
+| UI: PIM       | [Shows no records for an employee that doesn't exist](tests/ui/employeeList.spec.ts#L24-L36)   | Negative                | `@negative`                 |
+
+Tags let you run a subset across both projects, for example `npx playwright test --grep @e2e`.
 
 > [!NOTE]
 > **The known defect is expected to fail.** The Swagger spec says an invalid id returns 400, but Petstore returns 404. The test asserts the spec and is marked `test.fail`, so the report shows it as an expected failure. The defect is tracked in the suite: once Petstore is fixed, the test passes unexpectedly and the run fails, prompting removal of the `test.fail` annotation.

@@ -12,19 +12,25 @@ test.describe("Login Page", () => {
     await loginPage.goto();
   });
 
-  test("should require username and password", async ({ page }) => {
-    await loginPage.login("", "");
+  test(
+    "should require username and password",
+    { tag: "@negative" },
+    async ({ page }) => {
+      await loginPage.login("", "");
 
-    await expect(loginPage.requiredMessages).toHaveCount(2);
-    await expect(page).toHaveURL(/auth\/login/);
-  });
+      await expect(loginPage.requiredMessages).toHaveCount(2);
+      await expect(page).toHaveURL(/auth\/login/);
+    },
+  );
 
-  test("should display error alert for invalid credentials", async ({
-    page,
-  }) => {
-    await loginPage.login("Admin", "invalidPassword");
+  test(
+    "should display error alert for invalid credentials",
+    { tag: "@negative" },
+    async ({ page }) => {
+      await loginPage.login("Admin", "invalidPassword");
 
-    await expect(loginPage.errorAlert).toHaveText("Invalid credentials");
-    await expect(page).toHaveURL(/auth\/login/);
-  });
+      await expect(loginPage.errorAlert).toHaveText("Invalid credentials");
+      await expect(page).toHaveURL(/auth\/login/);
+    },
+  );
 });
